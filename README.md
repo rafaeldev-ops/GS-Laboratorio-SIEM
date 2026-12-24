@@ -6,13 +6,13 @@
 ![Status](https://img.shields.io/badge/Status-Funcional-brightgreen)
 
 > **Trabalho Final Prático — Disciplina: Coding for Security | FIAP**  
-> Sistema SIEM educacional desenvolvido do zero em Python puro, sem dependência de ferramentas comerciais como Splunk ou ELK Stack.
+> Trabalho em grupo. SIEM educacional em Python, sem Splunk nem ELK Stack. A disciplina forneceu a estrutura dos módulos, as assinaturas das funções e os dados de teste; a implementação é do grupo.
 
 ---
 
 ## English Overview
 
-**SecuraPy** is an educational SIEM (Security Information and Event Management) system built entirely in Python as a university project for a Coding for Security course. It ingests three log source types, applies a JSON-configurable detection engine, correlates multi-event attack patterns, enriches IPs via geolocation API, and broadcasts real-time alerts over TCP sockets.
+**SecuraPy** is an educational SIEM (Security Information and Event Management) system built in Python as a group project for a Coding for Security course. The course provided the module skeleton and sample data; the group wrote the implementation. It ingests three log source types, applies a JSON-configurable detection engine, correlates multi-event attack patterns, enriches IPs via geolocation API, and broadcasts alerts to connected clients over TCP sockets.
 
 **Skills demonstrated:** Python, TCP sockets, multithreading, log parsing, JSON-driven rule engine, REST API consumption, threat correlation, error handling, modular architecture.
 
@@ -20,7 +20,7 @@
 
 ## Descrição
 
-O **SecuraPy** coleta, analisa e correlaciona eventos de segurança de múltiplas fontes de log em tempo real, detectando ataques como:
+O **SecuraPy** coleta, analisa e correlaciona eventos de segurança de três fontes de log, lidas de arquivo, detectando ataques como:
 
 - **Brute Force** em SSH/autenticação
 - **Port Scan** via análise de firewall
@@ -171,9 +171,10 @@ Edite `config/regras.json` para personalizar detecções sem modificar o código
 
 ## Limitações Conhecidas
 
+- **Processamento em lote** — os logs são lidos de arquivos quando o usuário aciona a análise no menu; não há monitoramento contínuo.
 - **Servidor de alertas escuta em `0.0.0.0:9999` sem autenticação** — adequado para laboratório local; não expor em ambientes de produção sem adicionar TLS e autenticação.
 - **Rate limit da ipinfo.io** — o módulo de enriquecimento trata o erro HTTP 429 com backoff, mas o plano gratuito tem limite de 50k req/mês. Substitua pela variável `IPINFO_TOKEN` para planos pagos.
-- **Reimplementação educacional** — este projeto reimplementa conceitos de SIEM do zero em Python. Não é um substituto para soluções corporativas como Wazuh, Elastic SIEM ou Splunk.
+- **Reimplementação educacional** — este projeto reimplementa conceitos de SIEM em Python. Não é um substituto para soluções corporativas como Wazuh, Elastic SIEM ou Splunk.
 
 ---
 
