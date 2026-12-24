@@ -30,11 +30,7 @@ Thumbs.db
 .env
 *.key
 
-# Este repositório fica na raiz do perfil do usuário (C:\Users\Kani), então
-# tudo que o Windows e as ferramentas guardam no HOME cai dentro da árvore de
-# trabalho. As pastas abaixo contêm credenciais em texto puro (chaves SSH,
-# tokens de API, memórias e configuração dos agentes) e um `git add -A` daqui
-# publicaria todas elas no GitHub. Nada disso pertence a este projeto.
+# Credenciais e configurações locais
 .ssh/
 .aws/
 .gnupg/
